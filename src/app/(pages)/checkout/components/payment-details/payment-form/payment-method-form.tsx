@@ -18,6 +18,7 @@ import { TCart } from '@/types/cart';
 import { Label } from '@/components/ui/label';
 
 import { Checkbox } from '@/components/ui/checkbox';
+import { CardBrandLogos } from '@/components/base/card-brand-logos/card-brand-logos';
 
 import Image from 'next/image';
 import { useTranslations } from 'next-intl';
@@ -98,24 +99,37 @@ export const PaymentMethodForm = ({ items }: PaymentMethodFormProps) => {
                            />
                            <Label
                               htmlFor={method.name}
-                              className="flex flex-col items-center justify-between gap-2 rounded-md border-2 border-muted bg-popover p-4 transition-all hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary
+                              className="flex h-full flex-col items-center justify-start gap-2 rounded-md border-2 border-muted bg-popover p-4 transition-all hover:bg-accent hover:text-accent-foreground peer-data-[state=checked]:border-primary
                       peer-data-[state=checked]:bg-primary/10 [&:has([data-state=checked])]:border-primary"
                            >
                               <div className={`flex items-center justify-center ${method.name === 'PayNow' ? 'h-20' : 'h-20'}`}>
-                                 <Image
-                                    className={`rounded object-contain ${method.name === 'PayNow' ? 'h-full w-auto max-w-full' : 'h-20 w-28'}`}
-                                    src={`/media/payments/${method.name.toLowerCase()}.svg`}
-                                    alt=""
-                                    width={method.name === 'PayNow' ? 130 : 112}
-                                    height={80}
-                                 />
+                                 {method.name === 'Stripe' ? (
+                                    <CardBrandLogos
+                                       className="max-w-16 flex-wrap justify-center gap-1 sm:max-w-none sm:gap-2 md:gap-1 xl:gap-1.5"
+                                       logoClassName="h-[18px] sm:h-7 md:h-5 xl:h-7"
+                                    />
+                                 ) : (
+                                    <Image
+                                       className={`rounded object-contain ${method.name === 'PayNow' ? 'h-full w-auto max-w-full' : 'h-20 w-28'}`}
+                                       src={`/media/payments/${method.name.toLowerCase()}.svg`}
+                                       alt=""
+                                       width={method.name === 'PayNow' ? 130 : 112}
+                                       height={80}
+                                    />
+                                 )}
                               </div>
                               {
                                  method.name === 'Cordarium' ? 'Crypto' :
                                     method.name === 'PayPalIPN' ? 'PayPal' :
                                        method.name === 'PayNow' ? 'PayNow Checkout' :
+                                          method.name === 'Stripe' ? <span className="text-center">Card, Google Pay & More</span> :
                                           method.name
                               }
+                              {method.name === 'Stripe' && (
+                                 <span className="text-center text-xs text-muted-foreground">
+                                    Securely processed by Stripe
+                                 </span>
+                              )}
                            </Label>
                         </div>
                      ))}

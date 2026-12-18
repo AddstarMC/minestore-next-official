@@ -2,6 +2,7 @@
 import { useTranslations } from 'next-intl';
 import Image from 'next/image';
 import { useSettingsStore } from '@/stores/settings';
+import { CardBrandLogos } from '@/components/base/card-brand-logos/card-brand-logos';
 
 export function PaymentMethods() {
    const t = useTranslations('home');
@@ -64,13 +65,7 @@ export function PaymentMethods() {
 
                <div className="flex-row py-4">
                   <div className="w-32">
-                     <Image
-                        className="h-[29px] w-28 object-contain"
-                        src={`/media/home/stripe.svg`}
-                        alt="Stripe Logo"
-                        width={112}
-                        height={29}
-                     />
+                     <CardBrandLogos className="w-16 flex-wrap gap-1 sm:w-auto" logoClassName="h-[18px]" />
                   </div>
                   <span className="ml-12">{t('all-credit-debit-cards')}.</span>
                </div>
